@@ -1,0 +1,6 @@
+node_modules/
+.DS_Store
+*.log
+.ai-translator-extension.zip
+.vscode/
+.idea/
