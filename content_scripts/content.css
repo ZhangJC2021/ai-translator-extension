@@ -1,0 +1,253 @@
+/* AI 翻译插件样式 */
+
+/* 翻译浮窗 */
+#ai-translation-window {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 400px;
+  max-width: calc(100vw - 40px);
+  max-height: 80vh;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+  z-index: 2147483647;
+  display: none;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+#ai-translation-window.ai-translation-visible {
+  display: block;
+}
+
+/* 翻译浮窗头部 */
+.ai-translation-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  cursor: move;
+}
+
+.ai-translation-title {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.ai-translation-close {
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 20px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.ai-translation-close:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* 模式切换栏 */
+.ai-translation-mode-bar {
+  display: flex;
+  gap: 4px;
+  padding: 12px 20px;
+  background: #f8f9fa;
+  border-top: 1px solid #e0e0e0;
+}
+
+.mode-btn {
+  flex: 1;
+  padding: 8px 12px;
+  border: none;
+  background: white;
+  color: #666;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.mode-btn:hover {
+  background: #e9ecef;
+}
+
+.mode-btn.active {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+/* 翻译内容区域 */
+.ai-translation-content {
+  padding: 20px;
+  max-height: calc(80vh - 140px);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.ai-translation-original {
+  padding: 12px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #555;
+  line-height: 1.6;
+  border-left: 3px solid #667eea;
+}
+
+.ai-translation-divider {
+  height: 1px;
+  background: linear-gradient(to right, #667eea, #764ba2);
+  margin: 12px 0;
+}
+
+.ai-translation-result {
+  padding: 12px;
+  background: #f0fff4;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #333;
+  line-height: 1.6;
+  border-left: 3px solid #48bb78;
+}
+
+.ai-translation-result em {
+  color: #666;
+  font-style: italic;
+}
+
+/* 翻译操作按钮 */
+.ai-translation-actions {
+  display: flex;
+  gap: 10px;
+  padding: 16px 20px;
+  border-top: 1px solid #e0e0e0;
+}
+
+.ai-translation-actions button {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.ai-translation-copy {
+  background: #f0f0f0;
+  color: #333;
+}
+
+.ai-translation-copy:hover {
+  background: #e0e0e0;
+}
+
+.ai-translation-translate {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.ai-translation-translate:hover {
+  opacity: 0.9;
+}
+
+/* 内联翻译标记 */
+.ai-translation-inline {
+  background: linear-gradient(to right, rgba(102, 126, 234, 0.15), rgba(118, 75, 162, 0.15));
+  padding: 2px 6px;
+  border-radius: 4px;
+  margin: 0 2px;
+  cursor: pointer;
+  font-size: 11px;
+  color: #667eea;
+  user-select: none;
+  transition: background 0.2s;
+}
+
+.ai-translation-inline:hover {
+  background: linear-gradient(to right, rgba(102, 126, 234, 0.25), rgba(118, 75, 162, 0.25));
+}
+
+/* 双文对照包装器 */
+.ai-translation-bilingual-wrapper {
+  display: block;
+  margin: 8px 0;
+  padding: 12px;
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.08), rgba(118, 75, 162, 0.08));
+  border-left: 3px solid #667eea;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+.ai-translation-bilingual-wrapper:hover {
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.12), rgba(118, 75, 162, 0.12));
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.15);
+}
+
+/* 原文样式 */
+.ai-translation-original-inline {
+  display: block;
+  margin-bottom: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed rgba(102, 126, 234, 0.3);
+  color: #555;
+  font-size: inherit;
+  line-height: 1.6;
+}
+
+/* 译文样式 */
+.ai-translation-translated-inline {
+  display: block;
+  color: #333;
+  font-weight: 500;
+  font-size: inherit;
+  line-height: 1.6;
+}
+
+/* 滚动条样式 */
+#ai-translation-window ::-webkit-scrollbar {
+  width: 6px;
+}
+
+#ai-translation-window ::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+#ai-translation-window ::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+
+#ai-translation-window ::-webkit-scrollbar-thumb:hover {
+  background: #a1a1a1;
+}
+
+/* 响应式 */
+@media (max-width: 480px) {
+  #ai-translation-window {
+    width: calc(100vw - 30px);
+    right: 15px;
+    left: 15px;
+    top: 10px;
+  }
+
+  .ai-translation-content {
+    max-height: calc(80vh - 80px);
+  }
+}
