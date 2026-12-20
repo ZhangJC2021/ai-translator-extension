@@ -16,17 +16,14 @@
 				<li>
 					<label for="provider">LLM Model</label>
 					<select id="provider">
-						<option value="openai">OpenAI</option>
-						<option value="anthropic">Anthropic</option>
-						<option value="google">Google</option>
 						<option value="deepseek">DeepSeek</option>
-						<option value="ollama">Ollama</option>
 						<option value="custom">Custom</option>
 					</select>
 				</li>
 				<li>
 					<label for="model">Model</label>
-					<input type="text" id="model">
+					<select id="model">
+					</select>
 				</li>
 				<li>
 					<label for="apiKey">API Key</label>
@@ -38,7 +35,8 @@
 				</li>
 			</ul>
 			<button type="button" id="saveBtn">Save</button>
-			<button type="button" id="testBtn">Test</button>
+			<button type="button" id="tranBtn">Translate</button>
+			<button type="button" id="resetBtn">Reset</button>
 		</main>
 		<footer>
 		      <p>Copyright 2026 by ZhangJC2021. All rights reversed.</p>
