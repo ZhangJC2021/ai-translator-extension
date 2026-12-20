@@ -1,44 +1,34 @@
 {
   "manifest_version": 3,
-  "name": "AI Translator",
+  "name": "AI Translator Addons",
   "version": "1.0.0",
-  "description": "网页 AI 翻译插件，支持自定义大模型 API",
-  "permissions": [
-    "storage",
-    "activeTab",
-    "scripting"
-  ],
+  "description": "Translate web pages with your chosen LLM provider.",
+  "permissions": ["storage"],
   "host_permissions": [
-    "<all_urls>"
+    "https://api.openai.com/*",
+    "https://api.anthropic.com/*",
+    "https://generativelanguage.googleapis.com/*",
+    "https://api.deepseek.com/*",
+    "http://localhost:11434/*"
   ],
   "action": {
-    "default_popup": "popup.html",
+    "default_popup": "popup/popup.html",
     "default_icon": {
-      "16": "icons/icon16.png",
-      "48": "icons/icon48.png",
-      "128": "icons/icon128.png"
+      "40": "icons/icon40.png",
+      "60": "icons/icon60.png",
+      "256": "icons/icon256.png"
     }
   },
   "icons": {
-    "16": "icons/icon16.png",
-    "48": "icons/icon48.png",
-    "128": "icons/icon128.png"
-  },
-  "background": {
-    "scripts": ["background.js"]
+    "40": "icons/icon40.png",
+    "60": "icons/icon60.png",
+    "256": "icons/icon256.png"
   },
   "content_scripts": [
     {
       "matches": ["<all_urls>"],
-      "js": ["content.js"],
-      "css": ["content.css"],
+      "js": ["content_scripts/content_script.js"],
       "run_at": "document_idle"
-    }
-  ],
-  "web_accessible_resources": [
-    {
-      "resources": ["content.js", "content.css"],
-      "matches": ["<all_urls>"]
     }
   ]
 }
